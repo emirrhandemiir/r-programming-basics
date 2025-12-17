@@ -1,0 +1,84 @@
+
+```{r aritmetik işlemler}
+2+3
+
+```
+
+```{r mantıksal işlemler}
+
+3==1+1
+4<3
+5==5
+```
+
+```{r pastee}
+ad = c("Emirhan","Abdulkadir","Emre")
+soyad = c("Demir","Yurttas","Cone")
+
+adsoyad = paste(ad,soyad,sep = "/")
+
+email1 = paste0(tolower(ad),tolower(soyad))
+email2 = paste0(email1,"@vao.edu.tr")
+
+```
+
+```{r vektors}
+id = c(1,2,3) #kisi id leri
+ad = c("Emirhan","Emrullah","Ege") #kişilerin isimleri
+yas = c(20,25,27) #kişilerin yaşları
+rstat = c(T,F,T) #kişilerin R dili bilip bilmediği
+car = c(NA,NA,NA) #kişilerin aracının olup olmadığı
+
+idn = as.character(id) #id deki değişkenleri karaktere dönüştür ve idn değişkenine ata
+
+ogrenci = as.data.frame(c(id,ad,yas,rstat,car))
+ogrenci1 = cbind(id,ad,yas,rstat,car)
+
+ogrenci2 = data.frame(id,ad,yas,rstat,car)#tablo olarak gösterir
+View(ogrenci2)
+print(ogrenci2)
+
+remove(yas,ad,id,rstat,car,idn) #valueri kaldır
+remove(ogrenci,ogrenci1)
+
+min(ogrenci2$yas) #en kücük değer
+mean(ogrenci2$yas) #ortalama
+ogrenci2$ad[1] #ogrenci2 datasındaki ad değişkenindeki ilk indexi getir
+ogrenci2$ad[c(2,3)] #2 ve 3 yü getirir
+
+ogrenci2$math = c(78,65,98) #ogrenci datasının icine math diye bir value ekle.
+ogrenci2$math = c(78,65,98,77)#hata verir fazla değişken olduğu için. (3 tane olmasi lazim)
+ogrenci2$math = c(78,65,NA) #boş olan kısıma NA yazarak 3 e 3 yapabiliriz. (eksik hatasını önleme)
+ogrenci2$ist = c(88,66.5,NA)
+
+mean(ogrenci2$ist) #hata verir çünkü içinde NA var.
+mean(ogrenci2$ist,na.rm = T) #bunda na lari remove eder kaldırır ve sonra ortalama hesaplar. hata vermez.
+
+a = mean(ogrenci2$ist,na.rm = T)
+
+round(a,2) #kaç tane ondalıklı kısım göstereceğini seçiyoruz.
+
+
+
+
+
+```
+
+```{r index and subsets}
+ad[1]
+ad[2]
+min(yas)
+ad[c(1,3)]
+
+yas[(yas<27)]
+
+yask = yas[(yas<27)]
+print(yask)
+
+remove(yask)
+
+
+```
+
+
+
